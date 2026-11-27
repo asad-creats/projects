@@ -91,6 +91,14 @@ const PipelineLogo = () => (
   </svg>
 );
 
+const EhataLogo = () => (
+  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="#0d3b2e" />
+    <path d="M14 11h12M14 20h10M14 29h12M14 11v18" fill="none" stroke="#e3a72f" strokeWidth="3.4"
+      strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
 // Display order of the category groups; "Real Estate" leads.
 const GROUP_ORDER = ["Real Estate", "AI & Productivity", "Mobile & Web"];
 
@@ -158,6 +166,17 @@ function Home() {
   const navigate = useNavigate();
 
   const projects = [
+    {
+      title: "Ehata",
+      description: "CRM for real-estate developers selling flats and plots. Agents get a plain-language call list, managers see where deals leak, and every plot sits on a satellite site map coloured by availability, with hold and book in one click. Live demo runs on sample data.",
+      link: null,
+      externalLink: "https://asad-creats.github.io/ahaata/",
+      logo: <EhataLogo />,
+      group: "Real Estate",
+      category: "CRM / Full-Stack",
+      level: "Full-Stack",
+      tech: ["React", "TypeScript", "Vite", "Leaflet", "GitHub Pages"],
+    },
     {
       title: "Realtor Doc Processor",
       description: "AI pipeline that classifies, splits, and organizes messy real estate PDF packets into named documents with a transaction summary. Uses Google Gemini (multimodal) to read both document text and page images, with OCR for scanned pages.",
