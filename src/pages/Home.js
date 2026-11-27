@@ -182,6 +182,7 @@ function Home() {
       description: "AI pipeline that classifies, splits, and organizes messy real estate PDF packets into named documents with a transaction summary. Uses Google Gemini (multimodal) to read both document text and page images, with OCR for scanned pages.",
       link: null,
       externalLink: "https://realtor-doc-processor.vercel.app/",
+      isApp: true, // the working product, not a demo
       logo: <DocProcessorLogo />,
       group: "Real Estate",
       category: "AI / Python",
@@ -193,6 +194,7 @@ function Home() {
       description: "Full-stack dashboard for real estate transaction coordinators. React frontend on Vercel, FastAPI backend on Docker, Firebase auth.",
       link: null,
       externalLink: "https://commandcenter-indol-zeta.vercel.app/",
+      isApp: true, // the working product, not a demo
       icon: <FaLaptopCode />,
       group: "Real Estate",
       category: "Full-Stack",
@@ -308,14 +310,14 @@ function Home() {
         </div>
         <div className="proj-cta">
           {p.link && <>Open the app <FaArrowRight /></>}
-          {!p.link && p.externalLink && <>Live demo <FaExternalLinkAlt /></>}
+          {!p.link && p.externalLink && (p.isApp ? <>Open the app <FaExternalLinkAlt /></> : <>Live demo <FaExternalLinkAlt /></>)}
           {!clickable && <span className="proj-cta-muted">{p.level} app · demo on request</span>}
         </div>
       </div>
     );
   };
 
-  const liveCount = projects.filter(p => p.link || p.externalLink).length;
+  const liveCount = projects.filter(p => (p.link || p.externalLink) && !p.isApp).length;
   const skillCount = SKILLS.reduce((n, s) => n + s.items.length, 0);
 
   // Theme: follows the system until the visitor picks one, which is remembered.
