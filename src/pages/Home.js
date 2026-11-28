@@ -5,10 +5,27 @@ import {
 } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
 import StyleMenu, { readStyle } from '../components/StyleMenu';
+import FeaturedProject from '../components/FeaturedProject';
 import './Home.css';
 import './HomeStyles.css';
 
 // Brand logos (inline SVG) for the flagship projects.
+const AttendanceRegisterLogo = () => (
+  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+    <defs>
+      <linearGradient id="register-g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#34d399" />
+        <stop offset="1" stopColor="#047857" />
+      </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#register-g)" />
+    <rect x="11" y="9" width="18" height="23" rx="3" fill="none" stroke="#fff" strokeWidth="2.2" />
+    <path d="M16 9v-1.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5V9" fill="none" stroke="#fff" strokeWidth="2.2" />
+    <path d="M15 17.5l2 2 3.5-3.5" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M22.5 18h3M15 25h10" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
 const TallyLogo = () => (
   <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
     <defs>
@@ -254,6 +271,28 @@ function Home() {
       tech: ["Python", "OpenCV", "ONNX", "Tkinter", "Excel"],
     },
     {
+      // Shown as the showcase card above the groups (see FeaturedProject), not in a grid.
+      featured: true,
+      title: "Tune-Up Attendance Register",
+      subtitle: "Attendance system for the Tune-Up with Quran course",
+      description: "Group incharges take the roll on a PC or a phone, write up every absentee each week, and the course incharge reviews it all in one place. It runs fully offline as a single Windows app, or online for the whole team through Supabase.",
+      highlights: [
+        "Roll call with on time, late, short leave and absent, and every change kept in an audit log",
+        "Weekly absentee reports: a reason for each, then submit, review, or send back for more detail",
+        "Attendance summaries ready for the WhatsApp group, copied or shared in one tap",
+        "PIN sign-in for each incharge, hashed with PBKDF2, with separate group and course roles",
+        "Para fund ledger in whole rupees: nothing is deleted, mistakes are voided with a reason",
+        "Staff timekeeping, spreadsheet import with a preview, one-click backups and CSV export",
+      ],
+      requestNote: "Private project for a course team, so a walkthrough is shared on request.",
+      link: null,
+      logo: <AttendanceRegisterLogo />,
+      group: "Featured",
+      category: "Desktop + Mobile",
+      level: "Desktop",
+      tech: ["Python", "SQLite", "Supabase", "Postgres RLS", "Windows .exe", "Mobile web"],
+    },
+    {
       title: "Tilawah Together",
       description: "Cross-platform app for collaborative Quran reading tracking. Native Android via Capacitor, real-time sync with Firebase.",
       link: null,
@@ -273,14 +312,19 @@ function Home() {
     project.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
     project.group.toLowerCase().includes(searchTerm.toLowerCase()) ||
     (project.level || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-    (project.tech || []).some(t => t.toLowerCase().includes(searchTerm.toLowerCase()))
+    (project.tech || []).some(t => t.toLowerCase().includes(searchTerm.toLowerCase())) ||
+    (project.highlights || []).some(h => h.toLowerCase().includes(searchTerm.toLowerCase()))
   );
+
+  // The featured project gets its own showcase card; the rest go in the grid.
+  const featuredProjects = filteredProjects.filter(p => p.featured);
+  const gridProjects = filteredProjects.filter(p => !p.featured);
 
   // Bucket the (filtered) projects into category groups, preserving GROUP_ORDER
   // and appending any unexpected group at the end.
   const groupNames = [
-    ...GROUP_ORDER.filter(g => filteredProjects.some(p => p.group === g)),
-    ...[...new Set(filteredProjects.map(p => p.group))].filter(g => !GROUP_ORDER.includes(g)),
+    ...GROUP_ORDER.filter(g => gridProjects.some(p => p.group === g)),
+    ...[...new Set(gridProjects.map(p => p.group))].filter(g => !GROUP_ORDER.includes(g)),
   ];
 
   const openProject = (p) => {
@@ -425,16 +469,18 @@ function Home() {
           </div>
         </div>
 
+        {featuredProjects.map((p) => <FeaturedProject key={p.title} p={p} />)}
+
         {groupNames.map((group) => (
           <div key={group} className="home-group">
             <h3 className="home-group-title">
               {group}
               <span className="home-group-count">
-                {filteredProjects.filter(p => p.group === group).length}
+                {gridProjects.filter(p => p.group === group).length}
               </span>
             </h3>
             <div className="home-grid">
-              {filteredProjects.filter(p => p.group === group).map(renderCard)}
+              {gridProjects.filter(p => p.group === group).map(renderCard)}
             </div>
           </div>
         ))}
