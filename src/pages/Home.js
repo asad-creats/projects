@@ -402,7 +402,7 @@ function Home() {
           </dl>
         </div>
         <div className="home-hero-photo">
-          <img src="/profile.png" alt={PROFILE.name} className="home-avatar" />
+          <img src="/profile.jpg" alt={PROFILE.name} className="home-avatar" />
         </div>
       </section>
 
