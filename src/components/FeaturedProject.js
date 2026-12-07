@@ -153,29 +153,24 @@ export function FeaturedProject({ p, onOpen }) {
 /* ── Carousel ── */
 // Moves to the next slide every SLIDE_MS, always: hovering, focus and clicks do not
 // stop it. Using an arrow, a dot or a swipe jumps there and restarts the count.
-// It only waits while the browser tab is hidden. Under prefers-reduced-motion
-// it still advances, but switches instantly instead of sliding (see CSS).
+// There is deliberately no "tab hidden" pause: a page opened in a background tab
+// could miss the visibility event and stay paused for good, and browsers already
+// slow timers in background tabs. Under prefers-reduced-motion it still
+// advances, but switches instantly instead of sliding (see CSS).
 // Off-screen slides are inert, so Tab never lands in them.
 export default function FeaturedCarousel({ projects, onOpen }) {
   const n = projects.length;
   const [index, setIndex] = useState(0);
   const [restart, setRestart] = useState(0); // bumped by manual moves to restart the timer
-  const [hidden, setHidden] = useState(() => typeof document !== 'undefined' && document.hidden);
   const slideRefs = useRef([]);
   const touchX = useRef(null);
 
   const go = (i) => setIndex(((i % n) + n) % n);
   const goByUser = (i) => { setRestart((r) => r + 1); go(i); };
-  const paused = hidden || n < 2;
+  const paused = n < 2;
 
   // Keep the index valid when search narrows the list.
   useEffect(() => { if (index >= n) setIndex(0); }, [n, index]);
-
-  useEffect(() => {
-    const onVis = () => setHidden(document.hidden);
-    document.addEventListener('visibilitychange', onVis);
-    return () => document.removeEventListener('visibilitychange', onVis);
-  }, []);
 
   useEffect(() => {
     if (paused) return undefined;
