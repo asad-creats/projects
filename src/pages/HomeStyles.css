@@ -211,7 +211,7 @@
    of the app on the right, and a slowly turning accent ring. Not a link. */
 @property --feat-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
 .feat-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;
-  margin-bottom:52px;padding:40px;border-radius:calc(var(--c-radius) + 6px);background:var(--c-bg);border:var(--c-border);
+  height:100%;padding:40px;border-radius:calc(var(--c-radius) + 6px);background:var(--c-bg);border:var(--c-border);
   box-shadow:var(--c-shadow);-webkit-backdrop-filter:var(--c-blur);backdrop-filter:var(--c-blur);isolation:isolate;overflow:hidden}
 /* turning ring: a conic gradient masked down to the border */
 .feat-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;pointer-events:none;
@@ -255,17 +255,20 @@
 .feat-mock-body{padding:14px}
 .feat-mock-head,.feat-week-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--h-muted);margin-bottom:10px}
 .feat-row{display:flex;align-items:center;gap:10px;padding:8px 10px;margin-bottom:6px;border-radius:10px;background:var(--h-glass-2);
-  animation:feat-in .5s ease both;animation-delay:calc(var(--i) * 120ms + 200ms)}
+}
+.feat-slide.is-active .feat-row{animation:feat-in .5s ease both;animation-delay:calc(var(--i) * 110ms + 250ms)}
 .feat-avatar{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb, var(--h-accent) 35%, var(--h-line-2))}
 .feat-roll{font-size:12px;font-weight:600;color:var(--h-text);font-variant-numeric:tabular-nums}
 .feat-line{flex:1;height:6px;border-radius:99px;background:var(--h-line)}
-.feat-mark{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;animation:feat-pop .4s ease both;animation-delay:calc(var(--i) * 120ms + 700ms)}
+.feat-mark{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.feat-slide.is-active .feat-mark{animation:feat-pop .4s ease both;animation-delay:calc(var(--i) * 110ms + 650ms)}
+.feat-slide.is-active .feat-track span{animation:feat-fill 1.4s ease both .8s}
 .feat-mark.m-P{--m:#16a34a}.feat-mark.m-LT{--m:#d97706}.feat-mark.m-SL{--m:#2563eb}.feat-mark.m-A{--m:#dc2626}
 .feat-mark{color:color-mix(in srgb, var(--m) 70%, var(--h-text));background:color-mix(in srgb, var(--m) 16%, transparent)}
 .feat-week{margin-top:12px;padding:12px;border-radius:12px;border:1px dashed var(--h-line-2)}
 .feat-week-top b{color:var(--h-text)}
 .feat-track{height:8px;border-radius:99px;background:var(--h-line);overflow:hidden}
-.feat-track span{display:block;height:100%;width:86%;border-radius:inherit;background:var(--btn-primary-bg);animation:feat-fill 1.6s ease both .9s}
+.feat-track span{display:block;height:100%;width:var(--w, 86%);border-radius:inherit;background:var(--btn-primary-bg)}
 .feat-week-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .feat-week-chips span{font-size:11px;padding:3px 9px;border-radius:99px;color:var(--h-muted);border:1px solid var(--h-line)}
 .feat-week-chips .ok{display:inline-flex;align-items:center;gap:5px;color:color-mix(in srgb, #16a34a 70%, var(--h-text));border-color:color-mix(in srgb, #16a34a 40%, transparent)}
@@ -278,12 +281,16 @@
   .feat-mock{transform:none}
 }
 @media (max-width: 640px){
-  .feat-card{padding:22px;margin-bottom:40px}
+  .feat-card{padding:22px}
+  .feat-dot-label{display:none}
+  .feat-dot{min-width:34px}
   .feat-highlights{grid-template-columns:1fr}
   .feat-logo svg{width:46px;height:46px}
 }
 @media (prefers-reduced-motion: reduce){
-  .feat-card::before,.feat-row,.feat-mark,.feat-track span{animation:none}
+  .feat-card::before,.feat-slide.is-active .feat-row,.feat-slide.is-active .feat-mark,.feat-slide.is-active .feat-track span{animation:none}
+  .feat-track-slides{transition:none}
+  .feat-dot-fill{display:none}
   .feat-mock{transform:none;transition:none}
 }
 
@@ -298,3 +305,41 @@
 .home-wrap[data-style="soft"] .feat-mock{border:0;box-shadow:inset 4px 4px 10px #C3C9D3, inset -4px -4px 10px #FFFFFF;transform:none}
 .home-wrap[data-style="clay"] .feat-mock{border:0;background:#FFFFFF;box-shadow:0 22px 34px -16px rgba(110,70,160,.4), inset -6px -8px 14px rgba(160,120,220,.18)}
 .home-wrap[data-style="bento"] .feat-card{background:#17181C}
+
+/* ── Featured carousel: slides every 3 s (FeaturedProject.js) ── */
+.feat-carousel{margin-bottom:52px}
+.feat-viewport{overflow:hidden;margin:-14px;padding:14px}            /* room for the card shadow */
+.feat-track-slides{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}
+.feat-slide{flex:0 0 100%;min-width:0;padding:0 1px;transition:opacity .8s ease}
+.feat-slide:not(.is-active){opacity:0}                              /* fades out as it slides away; no edge peeking into the shadow room */
+.feat-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
+.feat-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:13px;
+  color:var(--h-text);background:var(--h-glass);border:1px solid var(--h-line-2);transition:border-color .15s, background .15s}
+.feat-arrow:hover{border-color:var(--h-faint);background:var(--h-glass-2)}
+.feat-dots-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.feat-dot{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:12.5px;font-weight:600;color:var(--h-muted);background:transparent;border:1px solid var(--h-line-2);transition:color .2s, border-color .2s}
+.feat-dot:hover{color:var(--h-text)}
+.feat-dot.is-active{color:var(--h-text);border-color:var(--h-accent-text)}
+.feat-dot-label{position:relative;z-index:1}
+/* the active pill fills left to right over the 3 seconds, so you can see the next slide coming */
+.feat-dot-fill{position:absolute;inset:0;z-index:0;transform-origin:left;transform:scaleX(0);
+  background:color-mix(in srgb, var(--h-accent) 22%, transparent)}
+.feat-dot.is-active .feat-dot-fill{animation:feat-timer linear forwards}
+.feat-carousel.is-paused .feat-dot.is-active .feat-dot-fill{animation-play-state:paused}
+@keyframes feat-timer{to{transform:scaleX(1)}}
+.home-wrap[data-style="brutal"] .feat-arrow,.home-wrap[data-style="brutal"] .feat-dot{border:2px solid #111;border-radius:4px;background:#fff}
+.home-wrap[data-style="brutal"] .feat-dot.is-active{background:#FFD23F}
+.home-wrap[data-style="soft"] .feat-arrow,.home-wrap[data-style="soft"] .feat-dot{border:0;background:#E4E8EF;box-shadow:4px 4px 8px #C3C9D3, -4px -4px 8px #FFFFFF}
+.home-wrap[data-style="clay"] .feat-arrow,.home-wrap[data-style="clay"] .feat-dot{border:0;background:#fff;box-shadow:0 6px 12px -6px rgba(110,70,160,.35)}
+
+/* extra pieces used by the Quorum and TC Command Center mocks */
+.feat-initials{display:grid;place-items:center;font-size:9px;font-weight:700;color:var(--h-text)}
+.feat-bar{flex:1;height:7px;border-radius:99px;background:var(--h-line);overflow:hidden}
+.feat-bar span{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--m)}
+.feat-bar .m-P{--m:#16a34a}.feat-bar .m-LT{--m:#d97706}.feat-bar .m-A{--m:#dc2626}
+.feat-hours{font-size:11.5px;font-weight:600;color:var(--h-muted);font-variant-numeric:tabular-nums;min-width:26px;text-align:right}
+.feat-house{border-radius:7px}
+.feat-deal{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.feat-deal b{font-size:12px;font-weight:600;color:var(--h-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat-deal small{font-size:11px;color:var(--h-muted)}

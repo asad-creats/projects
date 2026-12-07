@@ -5,7 +5,7 @@ import {
 } from "react-icons/fa";
 import { useNavigate } from 'react-router-dom';
 import StyleMenu, { readStyle } from '../components/StyleMenu';
-import FeaturedProject from '../components/FeaturedProject';
+import FeaturedCarousel from '../components/FeaturedProject';
 import './Home.css';
 import './HomeStyles.css';
 
@@ -23,6 +23,21 @@ const AttendanceRegisterLogo = () => (
     <path d="M16 9v-1.5a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5V9" fill="none" stroke="#fff" strokeWidth="2.2" />
     <path d="M15 17.5l2 2 3.5-3.5" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M22.5 18h3M15 25h10" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
+  </svg>
+);
+
+const CommandCenterLogo = () => (
+  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+    <defs>
+      <linearGradient id="tccc-g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="#818cf8" />
+        <stop offset="1" stopColor="#4338ca" />
+      </linearGradient>
+    </defs>
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#tccc-g)" />
+    <path d="M9.5 20 20 11l10.5 9" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M12.5 18v11h15V18" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
+    <path d="M16.5 23.5l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -207,16 +222,28 @@ function Home() {
       tech: ["Python", "FastAPI", "Gemini", "Vision", "OCR"],
     },
     {
+      featured: 2,
+      mock: "tc",
       title: "TC Command Center",
-      description: "Full-stack dashboard for real estate transaction coordinators. React frontend on Vercel, FastAPI backend on Docker, Firebase auth.",
+      subtitle: "AI deal tracking for transaction coordinators",
+      description: "Upload a purchase contract and it pulls out the deal: the parties, the price and every deadline. It then builds the checklist, tracks documents and tasks, and starts each day with a brief of what's due.",
+      highlights: [
+        "AI contract extraction from text, form fields and scanned pages",
+        "Switches between Gemini, Groq, Mistral and OpenRouter, falling back on rate limits",
+        "Compliance checklists for each document type, with tasks and a deal timeline",
+        "A Daily Brief that flags every deadline by how close it is",
+        "AI insights that go through a separate verification step",
+        "Bring your own OpenAI or Claude key, or try the no-login demo",
+      ],
       link: null,
       externalLink: "https://commandcenter-indol-zeta.vercel.app/",
       isApp: true, // the working product, not a demo
       icon: <FaLaptopCode />,
+      logo: <CommandCenterLogo />,
       group: "Real Estate",
       category: "Full-Stack",
       level: "Full-Stack",
-      tech: ["React", "Vite", "FastAPI", "Firebase", "TanStack Query"],
+      tech: ["React", "Vite", "FastAPI", "Supabase", "Firebase Auth", "Multi-LLM router"],
     },
     {
       title: "LeadRadar",
@@ -251,7 +278,19 @@ function Home() {
       tech: ["React", "Supabase", "Ollama", "Gemini API"],
     },
     {
+      featured: 3,
+      mock: "quorum",
       title: "Quorum",
+      subtitle: "Fair task planning for teams",
+      highlights: [
+        "Availability worked out from the hours each person has committed today, reset daily",
+        "Task hours agreed by a team vote, then sealed into a hash-chained ledger",
+        "Separate companies, each kept apart with Postgres row-level security",
+        "Username and password logins with no email needed, plus HR password resets",
+        "Live task timers, busy tracking and a personal view of the day",
+        "A sample-team demo you can try in the browser with no sign-up",
+      ],
+      footNote: "Live app: try the demo or register your own team.",
       description: "Multi-user workforce app: HR adds employees and sets passwords, everyone logs in separately, and all tasks/timers/status persist to a database. Availability is computed from committed hours; task times are agreed by team consensus and sealed to a blockchain ledger.",
       link: "/quorum",
       logo: <QuorumLogo />,
@@ -271,8 +310,10 @@ function Home() {
       tech: ["Python", "OpenCV", "ONNX", "Tkinter", "Excel"],
     },
     {
-      // Shown as the showcase card above the groups (see FeaturedProject), not in a grid.
-      featured: true,
+      // `featured` (a slide position) puts a project in the carousel above the
+      // groups instead of the grid; `mock` picks its app mock (FeaturedProject).
+      featured: 1,
+      mock: "register",
       title: "Tune-Up Attendance Register",
       subtitle: "Attendance system for the Tune-Up with Quran course",
       description: "Group incharges take the roll on a PC or a phone, write up every absentee each week, and the course incharge reviews it all in one place. It runs fully offline as a single Windows app, or online for the whole team through Supabase.",
@@ -317,7 +358,7 @@ function Home() {
   );
 
   // The featured project gets its own showcase card; the rest go in the grid.
-  const featuredProjects = filteredProjects.filter(p => p.featured);
+  const featuredProjects = filteredProjects.filter(p => p.featured).sort((a, b) => a.featured - b.featured);
   const gridProjects = filteredProjects.filter(p => !p.featured);
 
   // Bucket the (filtered) projects into category groups, preserving GROUP_ORDER
@@ -469,7 +510,7 @@ function Home() {
           </div>
         </div>
 
-        {featuredProjects.map((p) => <FeaturedProject key={p.title} p={p} />)}
+        <FeaturedCarousel projects={featuredProjects} onOpen={openProject} />
 
         {groupNames.map((group) => (
           <div key={group} className="home-group">
