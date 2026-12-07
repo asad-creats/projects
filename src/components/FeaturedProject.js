@@ -6,7 +6,7 @@ import { FaArrowRight, FaCheck, FaChevronLeft, FaChevronRight, FaExternalLinkAlt
 // decorative, animated mock of the app on the right (picked by `p.mock`).
 // A project with `requestNote` is private work: no link, "Available on request".
 
-const SLIDE_MS = 3000;
+const SLIDE_MS = 6000; // time each featured project stays on screen
 
 /* ── App mocks (aria-hidden; all names and numbers are made up) ── */
 function MockFrame({ title, tag, children }) {
@@ -151,8 +151,8 @@ export function FeaturedProject({ p, onOpen }) {
 }
 
 /* ── Carousel ── */
-// Moves to the next slide every 3 s, always: hovering, focus and clicks do not
-// stop it. Using an arrow, a dot or a swipe jumps there and restarts the 3 s.
+// Moves to the next slide every SLIDE_MS, always: hovering, focus and clicks do not
+// stop it. Using an arrow, a dot or a swipe jumps there and restarts the count.
 // It only waits while the browser tab is hidden. Under prefers-reduced-motion
 // it still advances, but switches instantly instead of sliding (see CSS).
 // Off-screen slides are inert, so Tab never lands in them.
@@ -216,7 +216,7 @@ export default function FeaturedCarousel({ projects, onOpen }) {
               <button key={p.title} type="button" role="tab" aria-selected={i === index} aria-label={p.title}
                 className={`feat-dot${i === index ? ' is-active' : ''}`} onClick={() => goByUser(i)}>
                 <span className="feat-dot-label">{p.title}</span>
-                {/* re-keyed on every slide (and manual move) so the 3-second timer bar restarts */}
+                {/* re-keyed on every slide (and manual move) so the timer bar restarts */}
                 <span className="feat-dot-fill" key={i === index ? `on-${index}-${restart}` : 'off'} style={{ animationDuration: `${SLIDE_MS}ms` }} />
               </button>
             ))}
