@@ -314,6 +314,13 @@ function Home() {
       // groups instead of the grid; `mock` picks its app mock (FeaturedProject).
       featured: 1,
       mock: "register",
+      // Real screens of the course attendance app, captured with made-up students (no real data).
+      screens: [
+        { src: "/featured/attendance-sessions.webp", alt: "Sessions screen for the Fehm al Qur'an course, with today's session card and recent sessions" },
+        { src: "/featured/attendance-roll-call.webp", alt: "Taking attendance for Tazkiyah e Qalb: each student marked present, absent or on leave" },
+        { src: "/featured/attendance-report.webp", alt: "Session report for Tazkiyah e Qalb showing 78% attendance and absent students with WhatsApp and call buttons" },
+        { src: "/featured/attendance-marks.webp", alt: "Marks for the Ilm al Tajweed course, with each student's quizzes done" },
+      ],
       title: "Tune-Up Attendance Register",
       subtitle: "Attendance system for the Tune-Up with Quran course",
       description: "Group incharges take the roll on a PC or a phone, write up every absentee each week, and the course incharge reviews it all in one place. It runs fully offline as a single Windows app, or online for the whole team through Supabase.",

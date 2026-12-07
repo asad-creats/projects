@@ -100,6 +100,21 @@ function CommandCenterMock() {
 
 const MOCKS = { register: RegisterMock, quorum: QuorumMock, tc: CommandCenterMock };
 
+// Real app screenshots, fanned out as phones. Used instead of the drawn mock
+// when a project lists `screens` ({ src, alt }); the middle one sits in front.
+function PhoneFan({ screens }) {
+  const front = Math.floor((screens.length - 1) / 2);
+  return (
+    <div className="feat-phones" style={{ '--n': screens.length }}>
+      {screens.map((s, i) => (
+        <figure key={s.src} className="feat-phone" style={{ '--k': i - (screens.length - 1) / 2, zIndex: 10 - Math.abs(i - front) }}>
+          <img src={s.src} alt={s.alt} loading="lazy" decoding="async" width="480" height="1040" />
+        </figure>
+      ))}
+    </div>
+  );
+}
+
 /* ── One card ── */
 export function FeaturedProject({ p, onOpen }) {
   const Mock = MOCKS[p.mock] || RegisterMock;
@@ -145,7 +160,7 @@ export function FeaturedProject({ p, onOpen }) {
           )}
         </div>
       </div>
-      <Mock />
+      {p.screens ? <PhoneFan screens={p.screens} /> : <Mock />}
     </article>
   );
 }

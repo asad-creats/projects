@@ -343,3 +343,18 @@
 .feat-deal{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
 .feat-deal b{font-size:12px;font-weight:600;color:var(--h-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .feat-deal small{font-size:11px;color:var(--h-muted)}
+
+/* Real screenshots as a fan of phones (PhoneFan in FeaturedProject.js) */
+.feat-phones{position:relative;height:clamp(400px,36vw,500px);--step:92px;--w:188px}
+.feat-phone{position:absolute;left:50%;top:50%;margin:0;width:var(--w);padding:6px;border-radius:30px;
+  background:#0E1013;box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 26px 50px -22px rgba(0,0,0,.65);
+  transform:translate(-50%,-50%) translateX(calc(var(--k) * var(--step))) rotate(calc(var(--k) * 5deg)) scale(.9);
+  transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.feat-phone:nth-child(2){transform:translate(-50%,-52%) translateX(calc(var(--k) * var(--step))) rotate(calc(var(--k) * 4deg)) scale(1)}
+.feat-phone img{display:block;width:100%;height:auto;border-radius:24px}
+.feat-card:hover .feat-phones{--step:106px}
+@media (max-width: 1000px){ .feat-phones{height:440px} }
+@media (max-width: 640px){ .feat-phones{height:330px;--step:58px;--w:124px} .feat-phone{border-radius:22px;padding:4px} .feat-phone img{border-radius:18px} }
+@media (prefers-reduced-motion: reduce){ .feat-phone{transition:none} }
+.home-wrap[data-style="brutal"] .feat-phone{border-radius:6px;box-shadow:5px 5px 0 #111}
+.home-wrap[data-style="brutal"] .feat-phone img{border-radius:3px}
