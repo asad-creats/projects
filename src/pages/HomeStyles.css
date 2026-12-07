@@ -210,8 +210,8 @@
    Full-width card above the project groups: copy on the left, an animated mock
    of the app on the right, and a slowly turning accent ring. Not a link. */
 @property --feat-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
-.feat-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center;
-  height:100%;padding:40px;border-radius:calc(var(--c-radius) + 6px);background:var(--c-bg);border:var(--c-border);
+.feat-card{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center;
+  height:100%;padding:32px 34px;border-radius:calc(var(--c-radius) + 6px);background:var(--c-bg);border:var(--c-border);
   box-shadow:var(--c-shadow);-webkit-backdrop-filter:var(--c-blur);backdrop-filter:var(--c-blur);isolation:isolate;overflow:hidden}
 /* turning ring: a conic gradient masked down to the border */
 .feat-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:-1;pointer-events:none;
@@ -223,26 +223,26 @@
   background:radial-gradient(closest-side, color-mix(in srgb, var(--h-accent) 16%, transparent), transparent)}
 @keyframes feat-spin{to{--feat-angle:360deg}}
 
-.feat-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
-.feat-badge-star,.feat-badge{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:var(--btn-radius);font-size:12.5px;font-weight:600}
+.feat-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.feat-badge-star,.feat-badge{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:var(--btn-radius);font-size:12px;font-weight:600}
 .feat-badge-star{background:var(--btn-primary-bg);color:var(--h-accent-ink)}
 .feat-badge-star svg{font-size:11px}
 .feat-badge{color:var(--h-muted);border:1px solid var(--h-line-2)}
-.feat-title-row{display:flex;align-items:center;gap:16px}
-.feat-logo svg{width:56px;height:56px;display:block;filter:drop-shadow(0 10px 18px rgba(4,120,87,.35))}
-.feat-card h3{margin:0;font-size:clamp(24px,2.6vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.035em;color:var(--h-text)}
-.feat-subtitle{margin-top:6px;font-size:14px;font-weight:500;color:var(--h-accent-text)}
-.feat-desc{margin:20px 0 0;color:var(--h-muted);font-size:15.5px;line-height:1.7;max-width:620px}
-.feat-highlights{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 22px}
-.feat-highlights li{display:flex;gap:10px;font-size:13.5px;line-height:1.5;color:var(--h-text)}
+.feat-title-row{display:flex;align-items:center;gap:14px}
+.feat-logo svg{width:48px;height:48px;display:block;filter:drop-shadow(0 10px 18px rgba(4,120,87,.35))}
+.feat-card h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:700;line-height:1.1;letter-spacing:-.035em;color:var(--h-text)}
+.feat-subtitle{margin-top:5px;font-size:13.5px;font-weight:500;color:var(--h-accent-text)}
+.feat-desc{margin:16px 0 0;color:var(--h-muted);font-size:14.5px;line-height:1.65;max-width:600px}
+.feat-highlights{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.feat-highlights li{display:flex;gap:9px;font-size:13px;line-height:1.5;color:var(--h-text)}
 .feat-tick{flex:none;width:18px;height:18px;margin-top:1px;border-radius:50%;display:grid;place-items:center;font-size:9px;
   color:var(--h-accent-ink);background:var(--h-accent)}
-.feat-card .proj-tech{margin-top:22px}
-.feat-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:26px;padding-top:20px;border-top:1px solid var(--h-line)}
-.feat-request{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:var(--btn-radius);font-size:14.5px;font-weight:600;
+.feat-card .proj-tech{margin-top:18px}
+.feat-foot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:20px;padding-top:16px;border-top:1px solid var(--h-line)}
+.feat-request{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:var(--btn-radius);font-size:13.5px;font-weight:600;
   color:var(--h-text);border:1px solid var(--h-line-2);background:var(--h-glass-2);cursor:default}
 .feat-request svg{font-size:12px;color:var(--h-accent-text)}
-.feat-foot-note{font-size:13px;color:var(--h-muted)}
+.feat-foot-note{font-size:12.5px;color:var(--h-muted)}
 
 /* app mock */
 .feat-mock{position:relative;border-radius:16px;overflow:hidden;background:var(--h-bg);border:1px solid var(--h-line-2);
@@ -277,7 +277,7 @@
 @keyframes feat-fill{from{width:0}}
 
 @media (max-width: 1000px){
-  .feat-card{grid-template-columns:1fr;gap:32px;padding:30px}
+  .feat-card{grid-template-columns:1fr;gap:28px;padding:28px}
   .feat-mock{transform:none}
 }
 @media (max-width: 640px){
@@ -307,18 +307,18 @@
 .home-wrap[data-style="bento"] .feat-card{background:#17181C}
 
 /* ── Featured carousel: slides every 3 s (FeaturedProject.js) ── */
-.feat-carousel{margin-bottom:52px}
+.feat-carousel{margin-bottom:44px}
 .feat-viewport{overflow:hidden;margin:-14px;padding:14px}            /* room for the card shadow */
 .feat-track-slides{display:flex;transition:transform .8s cubic-bezier(.65,0,.35,1);will-change:transform}
 .feat-slide{flex:0 0 100%;min-width:0;padding:0 1px;transition:opacity .8s ease}
 .feat-slide:not(.is-active){opacity:0}                              /* fades out as it slides away; no edge peeking into the shadow room */
-.feat-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:22px}
-.feat-arrow{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:13px;
+.feat-controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px}
+.feat-arrow{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:13px;
   color:var(--h-text);background:var(--h-glass);border:1px solid var(--h-line-2);transition:border-color .15s, background .15s}
 .feat-arrow:hover{border-color:var(--h-faint);background:var(--h-glass-2)}
 .feat-dots-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.feat-dot{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;cursor:pointer;
-  font:inherit;font-size:12.5px;font-weight:600;color:var(--h-muted);background:transparent;border:1px solid var(--h-line-2);transition:color .2s, border-color .2s}
+.feat-dot{position:relative;overflow:hidden;display:inline-flex;align-items:center;padding:6px 13px;border-radius:999px;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:600;color:var(--h-muted);background:transparent;border:1px solid var(--h-line-2);transition:color .2s, border-color .2s}
 .feat-dot:hover{color:var(--h-text)}
 .feat-dot.is-active{color:var(--h-text);border-color:var(--h-accent-text)}
 .feat-dot-label{position:relative;z-index:1}
@@ -345,15 +345,15 @@
 .feat-deal small{font-size:11px;color:var(--h-muted)}
 
 /* Real screenshots as a fan of phones (PhoneFan in FeaturedProject.js) */
-.feat-phones{position:relative;height:clamp(400px,36vw,500px);--step:92px;--w:188px}
+.feat-phones{position:relative;height:clamp(380px,29vw,430px);--step:80px;--w:164px}
 .feat-phone{position:absolute;left:50%;top:50%;margin:0;width:var(--w);padding:6px;border-radius:30px;
   background:#0E1013;box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 26px 50px -22px rgba(0,0,0,.65);
   transform:translate(-50%,-50%) translateX(calc(var(--k) * var(--step))) rotate(calc(var(--k) * 5deg)) scale(.9);
   transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .feat-phone:nth-child(2){transform:translate(-50%,-52%) translateX(calc(var(--k) * var(--step))) rotate(calc(var(--k) * 4deg)) scale(1)}
 .feat-phone img{display:block;width:100%;height:auto;border-radius:24px}
-.feat-card:hover .feat-phones{--step:106px}
-@media (max-width: 1000px){ .feat-phones{height:440px} }
+.feat-card:hover .feat-phones{--step:94px}
+@media (max-width: 1000px){ .feat-phones{height:420px} }
 @media (max-width: 640px){ .feat-phones{height:330px;--step:58px;--w:124px} .feat-phone{border-radius:22px;padding:4px} .feat-phone img{border-radius:18px} }
 @media (prefers-reduced-motion: reduce){ .feat-phone{transition:none} }
 .home-wrap[data-style="brutal"] .feat-phone{border-radius:6px;box-shadow:5px 5px 0 #111}
