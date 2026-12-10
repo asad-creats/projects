@@ -123,6 +123,14 @@ const PipelineLogo = () => (
   </svg>
 );
 
+const TriangleHomesLogo = () => (
+  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+    <rect x="1" y="1" width="38" height="38" rx="11" fill="#0F2A44" />
+    <path d="M11 19.5L20 12l9 7.5V29a1 1 0 0 1-1 1h-5v-6h-6v6h-5a1 1 0 0 1-1-1z" fill="none"
+      stroke="#C9A227" strokeWidth="2.4" strokeLinejoin="round" />
+  </svg>
+);
+
 const EhataLogo = () => (
   <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
     <rect x="1" y="1" width="38" height="38" rx="11" fill="#0d3b2e" />
@@ -208,6 +216,17 @@ function Home() {
       category: "CRM / Full-Stack",
       level: "Full-Stack",
       tech: ["React", "TypeScript", "Vite", "Leaflet", "GitHub Pages"],
+    },
+    {
+      title: "Triangle Homes",
+      description: "Real estate agency site with an AI lead-qualification chatbot. It qualifies buyers and sellers, scores each lead Hot/Warm/Cold, answers questions only from the agency's own listings and FAQ, and hands off to a human agent. Leads go to Google Sheets and Follow Up Boss, with an admin dashboard showing the funnel and unanswered questions.",
+      link: null,
+      externalLink: "https://chatbot-nine-delta-97.vercel.app/",
+      logo: <TriangleHomesLogo />,
+      group: "Real Estate",
+      category: "AI Chatbot",
+      level: "Full-Stack",
+      tech: ["React", "TypeScript", "Groq LLM", "Vercel Functions", "Google Sheets", "Follow Up Boss"],
     },
     {
       title: "Realtor Doc Processor",
