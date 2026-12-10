@@ -8,39 +8,68 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <title>Asad — AI Automation &amp; Real Estate Tech Developer</title>
     <meta
       name="description"
-      content="Asad — full-stack developer building AI tools and real estate tech. Live demos of Triangle Homes, LeadRadar, Realtor Doc Processor, TC Command Center, Tally and Quorum."
+      content="Asad builds AI tools for real estate teams, drawing on five years as a transaction coordinator. Live demos: Pipeline (ask your CRM in plain English), TC Command Center, Triangle Homes AI chatbot, Realtor Doc Processor, LeadRadar and Ehata."
     />
-    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-    <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
+    <link rel="canonical" href="https://projects-zeta-pied.vercel.app/" />
 
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-    <title>Asad — Full-Stack Developer</title>
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://projects-zeta-pied.vercel.app/" />
+    <meta property="og:title" content="Asad — AI Automation & Real Estate Tech Developer" />
+    <meta property="og:description" content="Working AI tools for real estate teams, built by a former transaction coordinator. Every project has a live demo you can try without signing up." />
+    <meta property="og:image" content="https://projects-zeta-pied.vercel.app/profile.jpg" />
+    <meta name="twitter:card" content="summary" />
+
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+    <style>
+      /* Plain-HTML version of the homepage (see the note in <body>). Styled to
+         match the dark theme so the moment before the app loads looks calm. */
+      .static-home{max-width:760px;margin:0 auto;padding:48px 20px;font-family:Geist,system-ui,sans-serif;color:#e8e4dc;line-height:1.6}
+      .static-home a{color:#f5d142}
+      .static-home h1{font-size:28px;line-height:1.25}
+      .static-home h2{font-size:20px;margin-top:32px}
+      .static-home li{margin-bottom:10px}
+      body{background:#1a1712;margin:0}
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
-    <div id="root"></div>
-    <!--
-      This HTML file is a template.
-      If you open it directly in the browser, you will see an empty page.
+    <div id="root">
+      <!--
+        Plain-HTML copy of the homepage for visitors and tools that do not run
+        JavaScript: search engines, link previews, recruiting and ATS tools.
+        React replaces all of this as soon as the app starts.
+        KEEP IN SYNC with the project list in src/pages/Home.js.
+      -->
+      <main class="static-home">
+        <h1>I’m Asad. I turn messy, manual workflows into AI-powered apps that just run.</h1>
+        <p>After five years as a transaction coordinator and virtual assistant for US real estate teams, I build AI tools for agents and coordinators: document pipelines, lead scoring, CRM analytics and chat agents. Every project below has a working build, and most have a live demo you can try without signing up.</p>
+        <p><a href="mailto:asadssubhani@gmail.com">Email me</a> · <a href="https://github.com/asad-creats">GitHub</a></p>
 
-      You can add webfonts, meta tags, or analytics to this file.
-      The build step will place the bundled scripts into the <body> tag.
+        <h2>Real estate tools</h2>
+        <ul>
+          <li><a href="/pipeline/"><strong>Pipeline</strong></a> — ask your CRM about leads, agents or deals in plain English; an LLM queries the data and answers with the number and a chart.</li>
+          <li><a href="https://commandcenter-indol-zeta.vercel.app/"><strong>TC Command Center</strong></a> — a working AI product for transaction coordinators: vision-based contract extraction, a fallback router across Gemini, Groq, Mistral and OpenRouter, bring-your-own OpenAI or Claude key, compliance checks and a daily brief. Sign in with Google, or try the <a href="https://commandcenter-indol-zeta.vercel.app/?demo">instant demo</a> (sample deals, simulated AI).</li>
+          <li><a href="https://chatbot-nine-delta-97.vercel.app/"><strong>Triangle Homes</strong></a> — agency site with an AI chatbot that qualifies and scores leads, answers from the agency’s own listings, and sends leads to Follow Up Boss.</li>
+          <li><a href="https://realtor-doc-processor.vercel.app/"><strong>Realtor Doc Processor</strong></a> — splits, classifies and renames the documents in a messy transaction PDF packet and writes a summary, using Gemini vision and OCR.</li>
+          <li><a href="https://followupboss-psi.vercel.app/?demo"><strong>LeadRadar</strong></a> — lead scoring for Follow Up Boss: Hot/Warm/Cold with a plain-English reason, a daily call list and reports.</li>
+          <li><a href="https://asad-creats.github.io/ahaata/"><strong>Ehata</strong></a> — CRM for real-estate developers selling flats and plots, with a satellite site map of every plot.</li>
+        </ul>
 
-      To begin the development, run `npm start` or `yarn start`.
-      To create a production bundle, use `npm run build` or `yarn build`.
-    -->
+        <h2>Team and community apps</h2>
+        <ul>
+          <li><a href="/quorum?demo"><strong>Quorum</strong></a> — fair task planning for teams: availability from committed hours, task estimates agreed by vote, Postgres row-level security.</li>
+          <li><strong>Tune-Up Attendance Register</strong> — attendance system in use by a course team, offline on Windows or online through Supabase.</li>
+          <li><strong>Tilawah Together</strong> — Android app for tracking Quran reading together, with real-time sync.</li>
+          <li><strong>Face Recognition Attendance</strong> — offline webcam attendance with OpenCV, logged to Excel.</li>
+        </ul>
+
+        <h2>Skills</h2>
+        <p>React, TypeScript, Python, FastAPI, Supabase and Postgres with row-level security, Firebase, Gemini, Claude and OpenAI APIs, LLM tool use, OCR, OpenCV, Vercel.</p>
+      </main>
+    </div>
   </body>
 </html>

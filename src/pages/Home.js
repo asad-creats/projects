@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
-  FaSearch, FaLaptopCode, FaQuran, FaUserCheck, FaGithub, FaArrowRight,
+  FaSearch, FaQuran, FaUserCheck, FaGithub, FaArrowRight,
   FaExternalLinkAlt, FaEnvelope, FaRobot, FaHome, FaLayerGroup, FaMoon, FaSun,
+  FaLinkedin, FaFileAlt,
 } from "react-icons/fa";
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import StyleMenu, { readStyle } from '../components/StyleMenu';
 import FeaturedCarousel from '../components/FeaturedProject';
 import './Home.css';
@@ -38,20 +39,6 @@ const CommandCenterLogo = () => (
     <path d="M9.5 20 20 11l10.5 9" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     <path d="M12.5 18v11h15V18" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinejoin="round" />
     <path d="M16.5 23.5l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const TallyLogo = () => (
-  <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
-    <defs>
-      <linearGradient id="tally-g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stopColor="#f5d142" />
-        <stop offset="1" stopColor="#e0922f" />
-      </linearGradient>
-    </defs>
-    <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#tally-g)" />
-    <path d="M11 20.5l5.5 5.5L29 13" fill="none" stroke="#1a1712" strokeWidth="4"
-      strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -140,7 +127,7 @@ const EhataLogo = () => (
 );
 
 // Display order of the category groups; "Real Estate" leads.
-const GROUP_ORDER = ["Real Estate", "AI & Productivity", "Mobile & Web"];
+const GROUP_ORDER = ["Real Estate", "Team & Community Apps", "AI & Vision"];
 
 // Personal details shown in the hero, About and Contact sections.
 // Edit these to change what the page says about you.
@@ -156,8 +143,22 @@ const PROFILE = {
     "I learn by building, and every project sharpens the next. If your team is buried in manual work, I can help you automate it.",
   ],
   github: "https://github.com/asad-creats",
+  // Fill these in to show the buttons in the hero and Contact sections.
+  linkedin: "",
+  resume: "", // e.g. "/Asad-Resume.pdf" with the PDF placed in /public
   email: "asadssubhani@gmail.com",
   contactNote: "I'm open to freelance projects and full-time roles, especially in real estate tech and AI tooling. Reach out and I'll get back to you quickly.",
+};
+
+// One real result, told as problem → what I built → outcome. The section
+// stays hidden until `outcome` is filled in, so nothing made-up ever shows.
+const CASE_STUDY = {
+  kicker: "Case study",
+  title: "",      // e.g. "Cutting contract set-up time for a TC team"
+  problem: "",    // what was slow or error-prone, in the client's words
+  built: "",      // what you built and which project it became
+  outcome: "",    // the measured result, e.g. "set-up went from 25 to 5 minutes per file"
+  link: "",       // optional: the matching demo
 };
 
 const THEME_KEY = "portfolio-theme";
@@ -203,23 +204,80 @@ const SKILLS = [
 ];
 
 function Home() {
-  const navigate = useNavigate();
-
+  // Order matters: `featured` sets the carousel order, and within each group
+  // the grid keeps this order. Demo links carry ?demo so each app skips its
+  // intro and opens straight into the sample data.
   const projects = [
     {
-      title: "Ehata",
-      description: "CRM for real-estate developers selling flats and plots. Agents get a plain-language call list, managers see where deals leak, and every plot sits on a satellite site map coloured by availability, with hold and book in one click. Live demo runs on sample data.",
+      featured: 1,
+      mock: "pipeline",
+      title: "Pipeline",
+      subtitle: "Ask your CRM questions in plain English",
+      description: "AI analytics for real estate teams: ask about leads, agents or deals in plain English, and an LLM looks the answer up in the CRM data and replies with the number and a chart.",
+      highlights: [
+        "The LLM answers by calling real query tools, never by guessing numbers",
+        "Every answer shows the figure, a chart and the data behind it",
+        "The demo runs a live Postgres database inside your browser",
+        "Sample questions work instantly with no key or sign-up",
+        "Add your own AI key to ask anything",
+      ],
+      footNote: "Opens straight into the demo. Try a sample question.",
       link: null,
-      externalLink: "https://asad-creats.github.io/ahaata/",
-      logo: <EhataLogo />,
+      externalLink: "/pipeline/",
+      logo: <PipelineLogo />,
       group: "Real Estate",
-      category: "CRM / Full-Stack",
+      category: "AI / Analytics",
       level: "Full-Stack",
-      tech: ["React", "TypeScript", "Vite", "Leaflet", "GitHub Pages"],
+      tech: ["React", "TypeScript", "LLM tool use", "Postgres", "Supabase"],
+    },
+    {
+      featured: 2,
+      mock: "tc",
+      title: "TC Command Center",
+      subtitle: "AI deal tracking for transaction coordinators",
+      description: "A working product: upload a purchase contract and it pulls out the deal, the parties, the price and every deadline. It then builds the checklist, tracks documents and tasks, and starts each day with a brief of what's due.",
+      highlights: [
+        "Vision-based contract extraction that reads form fields, text and scanned pages",
+        "A provider router across Gemini, Groq, Mistral and OpenRouter that falls back on rate limits and outages",
+        "Bring your own OpenAI or Claude key, with a Models Log showing every AI call and fallback",
+        "Two-pass compliance checks, with AI insights verified before they're shown",
+        "A Daily Brief built from deadline rules, ranked and explained by AI",
+      ],
+      footNote: "Sign in with Google to run it on your own contracts, or try the instant demo (sample deals, simulated AI).",
+      link: null,
+      externalLink: "https://commandcenter-indol-zeta.vercel.app/",
+      demoLink: "https://commandcenter-indol-zeta.vercel.app/?demo",
+      isApp: true,
+      logo: <CommandCenterLogo />,
+      group: "Real Estate",
+      category: "Full-Stack",
+      level: "Full-Stack",
+      tech: ["React", "Vite", "FastAPI", "Supabase Postgres", "Firebase Auth", "Multi-LLM router"],
+    },
+    {
+      featured: 3,
+      mock: "quorum",
+      title: "Quorum",
+      subtitle: "Fair task planning for teams",
+      highlights: [
+        "Availability worked out from the hours each person has committed today, reset daily",
+        "Task hours agreed by a team vote, then recorded in a tamper-evident, hash-chained log",
+        "Separate companies, each kept apart with Postgres row-level security",
+        "Username and password logins with no email needed, plus HR password resets",
+        "Live task timers, busy tracking and a personal view of the day",
+      ],
+      footNote: "Opens straight into a sample-team demo. You can also register your own team.",
+      description: "Multi-user workforce app: HR adds employees and sets passwords, everyone logs in separately, and all tasks, timers and status persist to a database. Availability is computed from committed hours, and task times are agreed by the team.",
+      link: "/quorum?demo",
+      logo: <QuorumLogo />,
+      group: "Team & Community Apps",
+      category: "Full-Stack",
+      level: "Full-Stack",
+      tech: ["React", "Supabase", "Postgres RLS", "Edge Functions"],
     },
     {
       title: "Triangle Homes",
-      description: "Real estate agency site with an AI lead-qualification chatbot. It qualifies buyers and sellers, scores each lead Hot/Warm/Cold, answers questions only from the agency's own listings and FAQ, and hands off to a human agent. Leads go to Google Sheets and Follow Up Boss, with an admin dashboard showing the funnel and unanswered questions.",
+      description: "Real estate agency site with an AI lead-qualification chatbot. It qualifies buyers and sellers, scores each lead Hot/Warm/Cold, answers only from the agency's own listings and FAQ, and hands off to a human agent. Leads go to Google Sheets and Follow Up Boss, with an admin dashboard showing the funnel.",
       link: null,
       externalLink: "https://chatbot-nine-delta-97.vercel.app/",
       logo: <TriangleHomesLogo />,
@@ -230,10 +288,10 @@ function Home() {
     },
     {
       title: "Realtor Doc Processor",
-      description: "AI pipeline that classifies, splits, and organizes messy real estate PDF packets into named documents with a transaction summary. Uses Google Gemini (multimodal) to read both document text and page images, with OCR for scanned pages.",
+      description: "AI pipeline that classifies, splits and renames the documents in a messy real estate PDF packet, then writes a transaction summary. Gemini reads both the text and the page images, with OCR for scanned pages. Try it with the built-in sample packet.",
       link: null,
       externalLink: "https://realtor-doc-processor.vercel.app/",
-      isApp: true, // the working product, not a demo
+      isApp: true, // real AI on every run, not simulated
       logo: <DocProcessorLogo />,
       group: "Real Estate",
       category: "AI / Python",
@@ -241,34 +299,10 @@ function Home() {
       tech: ["Python", "FastAPI", "Gemini", "Vision", "OCR"],
     },
     {
-      featured: 2,
-      mock: "tc",
-      title: "TC Command Center",
-      subtitle: "AI deal tracking for transaction coordinators",
-      description: "Upload a purchase contract and it pulls out the deal: the parties, the price and every deadline. It then builds the checklist, tracks documents and tasks, and starts each day with a brief of what's due.",
-      highlights: [
-        "AI contract extraction from text, form fields and scanned pages",
-        "Switches between Gemini, Groq, Mistral and OpenRouter, falling back on rate limits",
-        "Compliance checklists for each document type, with tasks and a deal timeline",
-        "A Daily Brief that flags every deadline by how close it is",
-        "AI insights that go through a separate verification step",
-        "Bring your own OpenAI or Claude key, or try the no-login demo",
-      ],
-      link: null,
-      externalLink: "https://commandcenter-indol-zeta.vercel.app/",
-      isApp: true, // the working product, not a demo
-      icon: <FaLaptopCode />,
-      logo: <CommandCenterLogo />,
-      group: "Real Estate",
-      category: "Full-Stack",
-      level: "Full-Stack",
-      tech: ["React", "Vite", "FastAPI", "Supabase", "Firebase Auth", "Multi-LLM router"],
-    },
-    {
       title: "LeadRadar",
-      description: "Lead-scoring dashboard for Follow Up Boss CRM. Syncs leads, calls, texts and deals, ranks every lead Hot/Warm/Cold with a plain-English reason, and builds a daily call list and HTML reports with charts. Live demo runs on realistic sample data.",
+      description: "Lead-scoring dashboard for Follow Up Boss. Syncs leads, calls, texts and deals, ranks every lead Hot/Warm/Cold with a plain-English reason, and builds a daily call list and HTML reports with charts. The demo runs on realistic sample data.",
       link: null,
-      externalLink: "https://followupboss-psi.vercel.app/",
+      externalLink: "https://followupboss-psi.vercel.app/?demo",
       logo: <LeadRadarLogo />,
       group: "Real Estate",
       category: "Data / Python",
@@ -276,63 +310,17 @@ function Home() {
       tech: ["Python", "FastAPI", "SQLite", "Follow Up Boss API", "Charts"],
     },
     {
-      title: "Pipeline",
-      description: "AI analytics for real estate teams: ask about leads, agents or deals in plain English and an LLM looks the answer up in the CRM data, then replies with the number and a chart. The demo runs a live Postgres database in your browser; sample questions work without a key, or add your own AI key to ask anything.",
+      title: "Ehata",
+      description: "CRM for real-estate developers selling flats and plots. Agents get a plain-language call list, managers see where deals leak, and every plot sits on a satellite site map coloured by availability, with hold and book in one click. The demo runs on sample data.",
       link: null,
-      externalLink: "/pipeline/",
-      logo: <PipelineLogo />,
+      externalLink: "https://asad-creats.github.io/ahaata/",
+      logo: <EhataLogo />,
       group: "Real Estate",
-      category: "AI / Analytics",
+      category: "CRM / Full-Stack",
       level: "Full-Stack",
-      tech: ["React", "TypeScript", "LLM tool use", "Postgres", "Supabase"],
+      tech: ["React", "TypeScript", "Vite", "Leaflet", "GitHub Pages"],
     },
     {
-      title: "Tally",
-      description: "Smart to-do app with Supabase backend, local AI via Ollama, Gemini integration, and an AI agent that can manage your tasks through chat.",
-      link: "/todo",
-      logo: <TallyLogo />,
-      group: "AI & Productivity",
-      category: "AI / Productivity",
-      level: "Full-Stack",
-      tech: ["React", "Supabase", "Ollama", "Gemini API"],
-    },
-    {
-      featured: 3,
-      mock: "quorum",
-      title: "Quorum",
-      subtitle: "Fair task planning for teams",
-      highlights: [
-        "Availability worked out from the hours each person has committed today, reset daily",
-        "Task hours agreed by a team vote, then sealed into a hash-chained ledger",
-        "Separate companies, each kept apart with Postgres row-level security",
-        "Username and password logins with no email needed, plus HR password resets",
-        "Live task timers, busy tracking and a personal view of the day",
-        "A sample-team demo you can try in the browser with no sign-up",
-      ],
-      footNote: "Live app: try the demo or register your own team.",
-      description: "Multi-user workforce app: HR adds employees and sets passwords, everyone logs in separately, and all tasks/timers/status persist to a database. Availability is computed from committed hours; task times are agreed by team consensus and sealed to a blockchain ledger.",
-      link: "/quorum",
-      logo: <QuorumLogo />,
-      group: "AI & Productivity",
-      category: "Full-Stack",
-      level: "Full-Stack",
-      tech: ["React", "Supabase", "Postgres RLS", "Edge Functions"],
-    },
-    {
-      title: "Face Recognition Attendance",
-      description: "Desktop app that marks attendance from a webcam. Recognized faces are logged to Excel with time-in once per day; unknown faces get a provisional ID and can be named in one click. Runs fully offline with OpenCV's YuNet detector and SFace recognizer.",
-      link: null,
-      icon: <FaUserCheck />,
-      group: "AI & Productivity",
-      category: "AI / Computer Vision",
-      level: "Desktop",
-      tech: ["Python", "OpenCV", "ONNX", "Tkinter", "Excel"],
-    },
-    {
-      // `featured` (a slide position) puts a project in the carousel above the
-      // groups instead of the grid; `mock` picks its app mock (FeaturedProject).
-      featured: 1,
-      mock: "register",
       // Real screens of the course attendance app, captured with made-up students (no real data).
       screens: [
         { src: "/featured/attendance-sessions.webp", alt: "Sessions screen for the Fehm al Qur'an course, with today's session card and recent sessions" },
@@ -341,33 +329,34 @@ function Home() {
         { src: "/featured/attendance-marks.webp", alt: "Marks for the Ilm al Tajweed course, with each student's quizzes done" },
       ],
       title: "Tune-Up Attendance Register",
-      subtitle: "Attendance system for the Tune-Up with Quran course",
-      description: "Group incharges take the roll on a PC or a phone, write up every absentee each week, and the course incharge reviews it all in one place. It runs fully offline as a single Windows app, or online for the whole team through Supabase.",
-      highlights: [
-        "Roll call with on time, late, short leave and absent, and every change kept in an audit log",
-        "Weekly absentee reports: a reason for each, then submit, review, or send back for more detail",
-        "Attendance summaries ready for the WhatsApp group, copied or shared in one tap",
-        "PIN sign-in for each incharge, hashed with PBKDF2, with separate group and course roles",
-        "Para fund ledger in whole rupees: nothing is deleted, mistakes are voided with a reason",
-        "Staff timekeeping, spreadsheet import with a preview, one-click backups and CSV export",
-      ],
-      requestNote: "Private project for a course team, so a walkthrough is shared on request.",
+      description: "Attendance system used by a course team. Group incharges take the roll on a PC or phone, report every absentee weekly, and the course incharge reviews it all in one place. Runs offline as a Windows app or online through Supabase, with PIN sign-in, an audit log and a fund ledger.",
       link: null,
       logo: <AttendanceRegisterLogo />,
-      group: "Featured",
+      group: "Team & Community Apps",
       category: "Desktop + Mobile",
       level: "Desktop",
+      staticNote: "Private app in use by a course team · walkthrough on request",
       tech: ["Python", "SQLite", "Supabase", "Postgres RLS", "Windows .exe", "Mobile web"],
     },
     {
       title: "Tilawah Together",
-      description: "Cross-platform app for collaborative Quran reading tracking. Native Android via Capacitor, real-time sync with Firebase.",
+      description: "Cross-platform app for tracking Quran reading together. Native Android via Capacitor, with real-time sync through Firebase.",
       link: null,
       icon: <FaQuran />,
-      group: "Mobile & Web",
+      group: "Team & Community Apps",
       category: "Mobile / Web",
-      level: "Full-Stack",
+      level: "Android",
       tech: ["Capacitor", "Firebase", "Android", "JavaScript"],
+    },
+    {
+      title: "Face Recognition Attendance",
+      description: "Desktop app that marks attendance from a webcam. Recognized faces are logged to Excel once per day; unknown faces get a provisional ID and can be named in one click. Runs fully offline with OpenCV's YuNet detector and SFace recognizer.",
+      link: null,
+      icon: <FaUserCheck />,
+      group: "AI & Vision",
+      category: "AI / Computer Vision",
+      level: "Desktop",
+      tech: ["Python", "OpenCV", "ONNX", "Tkinter", "Excel"],
     },
   ];
 
@@ -394,42 +383,44 @@ function Home() {
     ...[...new Set(gridProjects.map(p => p.group))].filter(g => !GROUP_ORDER.includes(g)),
   ];
 
-  const openProject = (p) => {
-    if (p.link) navigate(p.link);
-    else if (p.externalLink) window.open(p.externalLink, '_blank', 'noopener');
-  };
+  // Cards are real links, so they can be middle-clicked, opened in a new tab,
+  // and followed by search engines. In-app routes use the router; everything
+  // else (other sites and the static /pipeline/ app) opens in a new tab.
+  const cardBody = (p, clickable) => (
+    <>
+      <div className="proj-top">
+        <div className={`proj-icon${p.logo ? ' proj-logo' : ''}`}>{p.logo || p.icon}</div>
+        <span className="proj-cat">{p.category}</span>
+      </div>
+      <h3>{p.title}</h3>
+      <p>{p.description}</p>
+      <div className="proj-tech">
+        {(p.tech || []).map((t) => <span key={t}>{t}</span>)}
+      </div>
+      <div className="proj-cta">
+        {p.link && <>Try the demo <FaArrowRight /></>}
+        {!p.link && p.externalLink && (p.isApp ? <>Open the app <FaExternalLinkAlt /></> : <>Try the demo <FaExternalLinkAlt /></>)}
+        {!clickable && <span className="proj-cta-muted">{p.staticNote || `${p.level} app · demo on request`}</span>}
+      </div>
+    </>
+  );
 
   const renderCard = (p, i) => {
-    const clickable = Boolean(p.link || p.externalLink);
-    return (
-      <div
-        key={p.title + i}
-        className={`proj-card${clickable ? '' : ' is-static'}`}
-        onClick={() => openProject(p)}
-        onKeyDown={(e) => clickable && (e.key === 'Enter' || e.key === ' ') && openProject(p)}
-        role={clickable ? 'link' : undefined}
-        tabIndex={clickable ? 0 : undefined}
-      >
-        <div className="proj-top">
-          <div className={`proj-icon${p.logo ? ' proj-logo' : ''}`}>{p.logo || p.icon}</div>
-          <span className="proj-cat">{p.category}</span>
-        </div>
-        <h3>{p.title}</h3>
-        <p>{p.description}</p>
-        <div className="proj-tech">
-          {(p.tech || []).map((t) => <span key={t}>{t}</span>)}
-        </div>
-        <div className="proj-cta">
-          {p.link && <>Open the app <FaArrowRight /></>}
-          {!p.link && p.externalLink && (p.isApp ? <>Open the app <FaExternalLinkAlt /></> : <>Live demo <FaExternalLinkAlt /></>)}
-          {!clickable && <span className="proj-cta-muted">{p.level} app · demo on request</span>}
-        </div>
-      </div>
-    );
+    const key = p.title + i;
+    if (p.link) {
+      return <Link key={key} to={p.link} className="proj-card">{cardBody(p, true)}</Link>;
+    }
+    if (p.externalLink) {
+      return (
+        <a key={key} href={p.externalLink} className="proj-card" target="_blank" rel="noopener noreferrer">
+          {cardBody(p, true)}
+        </a>
+      );
+    }
+    return <div key={key} className="proj-card is-static">{cardBody(p, false)}</div>;
   };
 
-  const liveCount = projects.filter(p => (p.link || p.externalLink) && !p.isApp).length;
-  const skillCount = SKILLS.reduce((n, s) => n + s.items.length, 0);
+  const liveCount = projects.filter(p => p.link || p.externalLink).length;
 
   // Theme: follows the system until the visitor picks one, which is remembered.
   const [theme, setTheme] = useState(() => {
@@ -502,14 +493,15 @@ function Home() {
           <p>{PROFILE.tagline}</p>
           <div className="home-hero-actions">
             <a href="#work" className="home-btn primary">See my work <FaArrowRight /></a>
-            <a href="#about" className="home-btn">About me</a>
+            {PROFILE.resume
+              ? <a href={PROFILE.resume} className="home-btn" target="_blank" rel="noreferrer"><FaFileAlt /> Resume</a>
+              : <a href="#about" className="home-btn">About me</a>}
           </div>
           {/* Quick numbers, kept small so the projects start right below the hero */}
           <dl className="home-stats">
-            <div><dt>projects built</dt><dd>{projects.length}</dd></div>
-            <div><dt>live demos to try</dt><dd>{liveCount}</dd></div>
+            <div><dt>years in US real estate</dt><dd>5</dd></div>
             <div><dt>real estate tools</dt><dd>{projects.filter(p => p.group === 'Real Estate').length}</dd></div>
-            <div><dt>tools &amp; technologies</dt><dd>{skillCount}+</dd></div>
+            <div><dt>live demos, no sign-up</dt><dd>{liveCount}</dd></div>
           </dl>
         </div>
         <div className="home-hero-photo">
@@ -536,7 +528,7 @@ function Home() {
           </div>
         </div>
 
-        <FeaturedCarousel projects={featuredProjects} onOpen={openProject} />
+        <FeaturedCarousel projects={featuredProjects} />
 
         {groupNames.map((group) => (
           <div key={group} className="home-group">
@@ -556,6 +548,28 @@ function Home() {
           <div className="home-empty">No projects found matching "{searchTerm}"</div>
         )}
       </section>
+
+      {/* Case study (hidden until filled in) */}
+      {CASE_STUDY.outcome && (
+        <section className="home-section" id="case-study">
+          <div className="home-contact">
+            <div>
+              <div className="home-kicker">{CASE_STUDY.kicker}</div>
+              <h2>{CASE_STUDY.title}</h2>
+              <p><strong>The problem.</strong> {CASE_STUDY.problem}</p>
+              <p><strong>What I built.</strong> {CASE_STUDY.built}</p>
+              <p><strong>The result.</strong> {CASE_STUDY.outcome}</p>
+            </div>
+            {CASE_STUDY.link && (
+              <div className="home-contact-links">
+                <a href={CASE_STUDY.link} className="home-btn primary" target="_blank" rel="noreferrer">
+                  See it working <FaExternalLinkAlt />
+                </a>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* About */}
       <section className="home-section" id="about">
@@ -621,6 +635,16 @@ function Home() {
               className={`home-btn${PROFILE.email ? '' : ' primary'}`}>
               <FaGithub /> GitHub
             </a>
+            {PROFILE.linkedin && (
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" className="home-btn">
+                <FaLinkedin /> LinkedIn
+              </a>
+            )}
+            {PROFILE.resume && (
+              <a href={PROFILE.resume} target="_blank" rel="noreferrer" className="home-btn">
+                <FaFileAlt /> Resume
+              </a>
+            )}
           </div>
         </div>
       </section>
