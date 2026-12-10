@@ -179,7 +179,12 @@ export function FeaturedProject({ p }) {
                 <Link className="home-btn primary" to={p.link}>Try the demo <FaArrowRight /></Link>
               ) : (
                 <a className="home-btn primary" href={p.externalLink} target="_blank" rel="noopener noreferrer">
-                  Try the demo <FaExternalLinkAlt />
+                  {p.isApp ? 'Open the app' : 'Try the demo'} <FaExternalLinkAlt />
+                </a>
+              )}
+              {p.demoLink && (
+                <a className="home-btn" href={p.demoLink} target="_blank" rel="noopener noreferrer">
+                  Instant demo <FaExternalLinkAlt />
                 </a>
               )}
               {p.footNote && <span className="feat-foot-note">{p.footNote}</span>}
