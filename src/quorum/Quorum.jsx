@@ -14,11 +14,19 @@ import {
 
 /* ============================ root ============================ */
 // Live (Supabase) and demo (in-browser sample data) share every screen below;
-// only the data hook differs. /quorum?demo opens straight into the demo.
-// First-time visitors get the animated intro before anything else.
+// only the data hook differs. /quorum?demo opens straight into the demo,
+// with no intro: those visitors (mostly from the portfolio) came to try it.
+// Other first-time visitors get the animated intro before anything else.
 export default function Quorum() {
   const [demo, setDemo] = useState(() => new URLSearchParams(window.location.search).has("demo"));
-  const [intro, setIntro] = useState(() => !introSeen(QUORUM_INTRO_KEY));
+  const [intro, setIntro] = useState(() => !demo && !introSeen(QUORUM_INTRO_KEY));
+
+  // The app shares index.html with the portfolio, so set its own tab title.
+  useEffect(() => {
+    const prev = document.title;
+    document.title = "Quorum — Fair task planning for teams";
+    return () => { document.title = prev; };
+  }, []);
   const closeIntro = (toDemo) => {
     markIntroSeen(QUORUM_INTRO_KEY);
     setIntro(false);
@@ -303,7 +311,8 @@ function RecoveryReminder({ q }) {
   const [hidden, setHidden] = useState(() => readFlag(key));
   const [busy, setBusy] = useState(false);
   useEffect(() => { if (q.recoveryCode) { writeFlag(key); setHidden(true); } }, [q.recoveryCode, key]);
-  if (hidden) return null;
+  // The demo has no real account to lock out of, so the nudge is just noise there.
+  if (hidden || q.demo) return null;
   const create = async () => {
     setBusy(true);
     try { await q.actions.newRecoveryCode(); } catch { setBusy(false); }

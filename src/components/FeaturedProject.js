@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaArrowRight, FaCheck, FaChevronLeft, FaChevronRight, FaExternalLinkAlt, FaLock, FaStar } from 'react-icons/fa';
 
 // Showcase cards for projects flagged `featured` in Home's project list, shown
@@ -98,7 +99,31 @@ function CommandCenterMock() {
   );
 }
 
-const MOCKS = { register: RegisterMock, quorum: QuorumMock, tc: CommandCenterMock };
+const SOURCES = [['Referral', 23.8, 'P'], ['Zillow', 6, 'LT'], ['Website (IDX)', 4.3, 'SL'], ['Open house', 0, 'A']];
+
+function PipelineMock() {
+  return (
+    <MockFrame title="Pipeline" tag="Demo CRM">
+      <div className="feat-mock-head"><span>Which lead sources closed best?</span><span>412 leads</span></div>
+      {SOURCES.map(([src, pct, tone], i) => (
+        <div className="feat-row" key={src} style={{ '--i': i }}>
+          <span className="feat-deal"><b>{src}</b></span>
+          <span className="feat-bar"><span className={`m-${tone}`} style={{ '--w': `${Math.max(2, pct / 25 * 100)}%` }} /></span>
+          <span className="feat-hours">{pct}%</span>
+        </div>
+      ))}
+      <div className="feat-week">
+        <div className="feat-week-top"><span>Referral closed best: 5 of 21 leads</span><b>23.8%</b></div>
+        <div className="feat-track"><span style={{ '--w': '100%' }} /></div>
+        <div className="feat-week-chips">
+          <span>Leads</span><span>Agents</span><span>Deals</span><span className="ok"><FaCheck /> Answered from live data</span>
+        </div>
+      </div>
+    </MockFrame>
+  );
+}
+
+const MOCKS = { register: RegisterMock, quorum: QuorumMock, tc: CommandCenterMock, pipeline: PipelineMock };
 
 // Real app screenshots, fanned out as phones. Used instead of the drawn mock
 // when a project lists `screens` ({ src, alt }); the middle one sits in front.
@@ -116,7 +141,7 @@ function PhoneFan({ screens }) {
 }
 
 /* ── One card ── */
-export function FeaturedProject({ p, onOpen }) {
+export function FeaturedProject({ p }) {
   const Mock = MOCKS[p.mock] || RegisterMock;
   const onRequest = Boolean(p.requestNote);
   return (
@@ -150,11 +175,13 @@ export function FeaturedProject({ p, onOpen }) {
             </>
           ) : (
             <>
-              <a className="home-btn primary" href={p.link || p.externalLink}
-                target={p.link ? undefined : '_blank'} rel={p.link ? undefined : 'noopener noreferrer'}
-                onClick={(e) => { if (p.link) { e.preventDefault(); onOpen(p); } }}>
-                Open the app {p.link ? <FaArrowRight /> : <FaExternalLinkAlt />}
-              </a>
+              {p.link ? (
+                <Link className="home-btn primary" to={p.link}>Try the demo <FaArrowRight /></Link>
+              ) : (
+                <a className="home-btn primary" href={p.externalLink} target="_blank" rel="noopener noreferrer">
+                  Try the demo <FaExternalLinkAlt />
+                </a>
+              )}
               {p.footNote && <span className="feat-foot-note">{p.footNote}</span>}
             </>
           )}
@@ -173,7 +200,7 @@ export function FeaturedProject({ p, onOpen }) {
 // slow timers in background tabs. Under prefers-reduced-motion it still
 // advances, but switches instantly instead of sliding (see CSS).
 // Off-screen slides are inert, so Tab never lands in them.
-export default function FeaturedCarousel({ projects, onOpen }) {
+export default function FeaturedCarousel({ projects }) {
   const n = projects.length;
   const [index, setIndex] = useState(0);
   const [restart, setRestart] = useState(0); // bumped by manual moves to restart the timer
@@ -213,7 +240,7 @@ export default function FeaturedCarousel({ projects, onOpen }) {
           {projects.map((p, i) => (
             <div key={p.title} className={`feat-slide${i === index ? ' is-active' : ''}`} ref={(el) => { slideRefs.current[i] = el; }}
               role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}`} aria-hidden={i !== index}>
-              <FeaturedProject p={p} onOpen={onOpen} />
+              <FeaturedProject p={p} />
             </div>
           ))}
         </div>
